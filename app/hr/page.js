@@ -7,7 +7,7 @@ import { auth, db } from '@/lib/firebase';
 // Random single-cycle shuffle: everyone gives & receives exactly once, nobody gets themselves.
 function toss(emails) {
   const a = [...emails];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; }
   return a.map((santa, i) => ({ santa, giftee: a[(i + 1) % a.length] }));
 }
 
@@ -63,9 +63,9 @@ export default function HR() {
       <button onClick={saveBudget}>Save</button></div></div>
     <div className="card"><h2>Wishlists</h2><div style={{ overflowX: 'auto' }}><table>
       <thead><tr><th>Name</th><th>Wishes</th><th></th></tr></thead><tbody>
-      {people.map(p => (<tr key={p.email}><td><b>{p.name}</b><br />{p.email}</td>
-        <td>{p.wishes.map((w, i) => <div key={i}>{i + 1}. {w}</div>)}</td>
-        <td><button className="go" disabled={published} onClick={() => remove(p.email)}>✕</button></td></tr>))}
+        {people.map(p => (<tr key={p.email}><td><b>{p.name}</b><br />{p.email}</td>
+          <td>{p.wishes.map((w, i) => <div key={i}>{i + 1}. {w}</div>)}</td>
+          <td><button className="go" disabled={published} onClick={() => remove(p.email)}>✕</button></td></tr>))}
       </tbody></table></div></div>
     <div className="card p"><h2>Toss the chits 🎲</h2>
       <button className="alt" disabled={published} onClick={shuffle}>{pairs.length ? 'Re-shuffle' : 'Shuffle'}</button>

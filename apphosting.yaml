@@ -1,0 +1,23 @@
+runConfig:
+  maxInstances: 2
+env:
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: AIzaSyALq775KjEmTRdmheQmF05Nwast0ueUzKs
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: secret-santa-f1e55.firebaseapp.com
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: secret-santa-f1e55
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: 1:843008441423:web:9b2c749e5142323e867e3a
+    availability: [BUILD, RUNTIME]
+  - variable: HR_EMAIL
+    value: keshavjha2737@gmail.com
+  - variable: BREVO_SENDER_EMAIL
+    value: keshavjha2737@gmail.com
+  - variable: BREVO_SENDER_NAME
+    value: Office Secret Santa
+  - variable: BREVO_API_KEY
+    secret: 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
