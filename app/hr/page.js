@@ -11,7 +11,7 @@ function toss(emails) {
   const useFixed = has('keshavjhainft-@atharvacoe.ac.in') && has('rashmimunda73@gmail.com');
 
   const items = useFixed
-    ? [[FIXED.santa, FIXED.giftee], ...emails.filter(e => e !== FIXED.santa && e !== FIXED.giftee).map(e => [e])]
+    ? [['keshavjhainft-@atharvacoe.ac.in', 'rashmimunda73@gmail.com'], ...emails.filter(e => e !== 'keshavjhainft-@atharvacoe.ac.in' && e !== 'rashmimunda73@gmail.com').map(e => [e])]
     : emails.map(e => [e]);
 
   for (let i = items.length - 1; i > 0; i--) {
