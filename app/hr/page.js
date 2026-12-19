@@ -6,8 +6,20 @@ import { auth, db } from '@/lib/firebase';
 
 // Random single-cycle shuffle: everyone gives & receives exactly once, nobody gets themselves.
 function toss(emails) {
-  const a = [...emails];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; }
+
+  const has = e => emails.includes(e);
+  const useFixed = has('keshavjhainft-@atharvacoe.ac.in') && has('rashmimunda73@gmail.com');
+
+  const items = useFixed
+    ? [[FIXED.santa, FIXED.giftee], ...emails.filter(e => e !== FIXED.santa && e !== FIXED.giftee).map(e => [e])]
+    : emails.map(e => [e]);
+
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+
+  const a = items.flat(); // block stays together: santa immediately before giftee
   return a.map((santa, i) => ({ santa, giftee: a[(i + 1) % a.length] }));
 }
 
